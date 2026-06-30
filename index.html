@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow - Premium Personal Finance Dashboard</title>
+    <meta name="description" content="A private, beautiful, and secure personal finance dashboard to track your income, expenses, and savings in real-time.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="url(#brand-grad)"/>
+                        <defs>
+                            <linearGradient id="brand-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#10b981"/>
+                                <stop offset="1" stop-color="#059669"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="brand-name">Fin<span>Flow</span></h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Dashboard
+                </a>
+            </nav>
+
+            <div class="user-profile-summary">
+                <div class="avatar">U</div>
+                <div class="profile-info">
+                    <span class="profile-name">Personal Space</span>
+                    <span class="profile-status">Private (Local)</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="welcome-text">
+                    <h2 id="greeting-title">Welcome Back</h2>
+                    <p class="subtitle">Monitor your wealth, budget, and expenses.</p>
+                </div>
+                
+                <!-- View Control & Date Filters -->
+                <div class="controls-panel">
+                    <div class="timeframe-selector" id="timeframe-toggle">
+                        <button class="time-btn" data-timeframe="day" id="btn-view-day">Day</button>
+                        <button class="time-btn active" data-timeframe="month" id="btn-view-month">Month</button>
+                        <button class="time-btn" data-timeframe="year" id="btn-view-year">Year</button>
+                    </div>
+                    
+                    <div class="date-picker-wrapper">
+                        <!-- We will dynamically show correct input type depending on active timeframe -->
+                        <input type="date" class="custom-date-picker" id="filter-date" value="">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- KPI Section (Top row span-3) -->
+                <section class="kpi-section">
+                    <!-- Income Card -->
+                    <div class="kpi-card glass-panel" id="card-income">
+                        <div class="kpi-header">
+                            <div class="kpi-icon-wrapper income">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <span class="kpi-title">Total Income</span>
+                        </div>
+                        <div class="kpi-body">
+                            <h3 class="kpi-value" id="val-income">₹0.00</h3>
+                            <div class="kpi-trend positive">
+                                <span class="trend-label" id="lbl-income-period">per Month</span>
+                            </div>
+                        </div>
+                        <div class="income-breakdown" id="income-breakdown-list">
+                            <!-- Dynamically populated breakdown -->
+                        </div>
+                    </div>
+
+                    <!-- Expenses Card -->
+                    <div class="kpi-card glass-panel" id="card-expenses">
+                        <div class="kpi-header">
+                            <div class="kpi-icon-wrapper expenses">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <span class="kpi-title">Total Expenses</span>
+                        </div>
+                        <div class="kpi-body">
+                            <h3 class="kpi-value" id="val-expenses">₹0.00</h3>
+                            <div class="kpi-trend negative">
+                                <span class="trend-label" id="lbl-expenses-period">for selected Month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remaining Card -->
+                    <div class="kpi-card glass-panel" id="card-remaining">
+                        <div class="kpi-header">
+                            <div class="kpi-icon-wrapper balance">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <span class="kpi-title">Remaining Balance</span>
+                        </div>
+                        <div class="kpi-body">
+                            <h3 class="kpi-value" id="val-remaining">₹0.00</h3>
+                            <div class="kpi-trend" id="lbl-remaining-status">
+                                <span class="trend-label" id="lbl-remaining-period">remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Left Column: Forms and Configuration -->
+                <div class="layout-column-left">
+                    <!-- Income Config Card -->
+                    <div class="glass-panel card-control" id="panel-income-config">
+                        <div class="panel-header">
+                            <h3>Configure Income</h3>
+                            <p class="panel-subtitle">Set your base income rate to calculate balances.</p>
+                        </div>
+                        <form id="form-income" class="dashboard-form">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label for="input-income-amount">Income Amount</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-prefix">₹</span>
+                                        <input type="number" id="input-income-amount" placeholder="e.g. 5000" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="select-income-period">Frequency</label>
+                                    <select id="select-income-period" required>
+                                        <option value="day">Per Day</option>
+                                        <option value="month" selected>Per Month</option>
+                                        <option value="year">Per Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" id="btn-save-income">Save Income</button>
+                        </form>
+                    </div>
+
+                    <!-- Log Expense Card -->
+                    <div class="glass-panel card-control" id="panel-expense-log">
+                        <div class="panel-header">
+                            <h3>Log New Expense</h3>
+                            <p class="panel-subtitle">Record your purchases by category.</p>
+                        </div>
+                        <form id="form-expense" class="dashboard-form">
+                            
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="input-expense-amount">Amount</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-prefix">₹</span>
+                                        <input type="number" id="input-expense-amount" placeholder="0.00" min="0.01" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="select-expense-category">Category</label>
+                                    <select id="select-expense-category" required>
+                                        <option value="housing">Housing & Rent</option>
+                                        <option value="food" selected>Food & Dining</option>
+                                        <option value="transport">Transportation</option>
+                                        <option value="utilities">Utilities & Bills</option>
+                                        <option value="entertainment">Entertainment & Leisure</option>
+                                        <option value="shopping">Shopping</option>
+                                        <option value="healthcare">Healthcare</option>
+                                        <option value="education">Education</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="input-expense-date">Date</label>
+                                <input type="date" id="input-expense-date" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary accent-red" id="btn-add-expense">Log Expense</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visualizations and History -->
+                <div class="layout-column-right">
+                    
+                    <!-- Budget Distribution Chart -->
+                    <div class="glass-panel card-chart" id="panel-chart">
+                        <div class="panel-header header-with-extra">
+                            <div>
+                                <h3>Spending Breakdown</h3>
+                                <p class="panel-subtitle">Analysis by category and usage level.</p>
+                            </div>
+                            <div class="budget-progress-gauge">
+                                <div class="gauge-label" id="budget-progress-percent">0% Spent</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="svg-chart-wrapper">
+                                <svg width="200" height="200" viewBox="0 0 200 200" class="donut-chart" id="donut-chart-svg">
+                                    <circle cx="100" cy="100" r="80" fill="transparent" stroke="var(--card-border)" stroke-width="15"></circle>
+                                    <circle cx="100" cy="100" r="80" fill="transparent" stroke="url(#progress-grad)" stroke-width="15" stroke-dasharray="502.6" stroke-dashoffset="502.6" class="donut-fill" id="donut-progress-ring"></circle>
+                                    <defs>
+                                        <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#10b981" id="grad-stop-1" />
+                                            <stop offset="100%" stop-color="#059669" id="grad-stop-2" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="donut-center-text">
+                                    <span class="label">REMAINING</span>
+                                    <span class="val" id="donut-remaining-pct">100%</span>
+                                </div>
+                            </div>
+
+                            <!-- Legend/Category bars -->
+                            <div class="chart-legend" id="chart-legend-list">
+                                <div class="no-data-msg">No expenses logged for this timeframe.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Logs -->
+                    <div class="glass-panel card-transactions" id="panel-transactions">
+                        <div class="panel-header header-with-filters">
+                            <div>
+                                <h3>Transaction Logs</h3>
+                                <p class="panel-subtitle" id="lbl-transaction-count">0 transactions saved</p>
+                            </div>
+                            <div class="transaction-filters">
+                                <select id="filter-category" class="filter-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="housing">Housing</option>
+                                    <option value="food">Food</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="utilities">Utilities</option>
+                                    <option value="entertainment">Entertainment</option>
+                                    <option value="shopping">Shopping</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="transactions-list-wrapper">
+                            <ul class="transactions-list" id="transactions-list-element">
+                                <!-- Dynamically populated -->
+                            </ul>
+                            <div class="empty-state-wrapper" id="transactions-empty-state">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <p>No transactions found. Log a new expense to get started.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
